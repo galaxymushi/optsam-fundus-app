@@ -1,0 +1,36 @@
+name: optsam_fundus_app
+description: "Optsam Fundus - retinal screening app."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.7
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  google_fonts: ^6.2.1
+  http: ^1.2.2
+  image_picker: ^1.1.2
+  intl: ^0.19.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.3
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/images/app_icon.webp"
+  min_sdk_android: 21
+  adaptive_icon_background: "#146A72"
+  adaptive_icon_foreground: "assets/images/app_icon.webp"
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/optsam_logo.webp
+    - assets/images/app_icon.webp
