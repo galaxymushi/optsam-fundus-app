@@ -69,28 +69,48 @@ class ResultsScreen extends StatelessWidget {
             child: Image.file(image!, height: 180, width: double.infinity, fit: BoxFit.cover),
           ),
         if (image != null) const SizedBox(height: 14),
-        Card(
-          color: AppColors.tealSoft,
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('MATOBO YA UCHUNGUZI', style: Theme.of(context).textTheme.labelMedium?.copyWith(color: AppColors.tealDark, letterSpacing: 1)),
-                const SizedBox(height: 8),
-                Text(severity, style: Theme.of(context).textTheme.headlineSmall?.copyWith(color: AppColors.tealDark)),
-                const SizedBox(height: 6),
-                Text('Uhakika: $conf%', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
-                if (r.description.isNotEmpty) ...[
-                  const SizedBox(height: 10),
-                  Text(r.description, style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: AppColors.ink)),
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: const Color(0xFFFFFBEB),
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: const Color(0xFFFCD34D), width: 1.5),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('Kiwango cha uchunguzi', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: const Color(0xFF92400E), fontWeight: FontWeight.w800, letterSpacing: 0.8)),
+                        const SizedBox(height: 6),
+                        Text(severity, style: Theme.of(context).textTheme.headlineSmall?.copyWith(color: const Color(0xFF78350F), fontWeight: FontWeight.w800)),
+                      ],
+                    ),
+                  ),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Text('$conf%', style: Theme.of(context).textTheme.headlineSmall?.copyWith(color: const Color(0xFF92400E), fontWeight: FontWeight.w800)),
+                      Text('Uhakika', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: const Color(0xFFA16207))),
+                    ],
+                  ),
                 ],
-                if (r.recommendation.isNotEmpty) ...[
-                  const SizedBox(height: 10),
-                  Text('Ushauri: ${r.recommendation}', style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w700)),
-                ],
+              ),
+              if (r.description.isNotEmpty) ...[
+                const SizedBox(height: 10),
+                Text(r.description, style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: const Color(0xFF78350F), height: 1.6)),
               ],
-            ),
+              if (r.recommendation.isNotEmpty) ...[
+                const SizedBox(height: 10),
+                Text('Ushauri: ${r.recommendation}', style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w700, color: const Color(0xFF78350F))),
+              ],
+            ],
           ),
         ),
         const SizedBox(height: 14),
@@ -109,6 +129,24 @@ class ResultsScreen extends StatelessWidget {
                         padding: const EdgeInsets.only(bottom: 10),
                         child: _ProbRow(label: e.key, value: e.value > 1 ? e.value / 100 : e.value),
                       )),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 12),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('Muhtasari wa kliniki', style: Theme.of(context).textTheme.titleMedium),
+                const SizedBox(height: 10),
+                _MetricRow(label: 'Ubora wa picha', value: 'Imechambuliwa'),
+                const SizedBox(height: 8),
+                _MetricRow(label: 'Modeli', value: 'Optsam Fundus AI'),
+                const SizedBox(height: 8),
+                _MetricRow(label: 'Uhakika', value: '$conf%'),
               ],
             ),
           ),
@@ -162,6 +200,22 @@ class _ProbRow extends StatelessWidget {
           borderRadius: BorderRadius.circular(999),
           child: LinearProgressIndicator(value: pct / 100, minHeight: 8, backgroundColor: const Color(0xFFECE7DB), color: AppColors.teal),
         ),
+      ],
+    );
+  }
+}
+
+class _MetricRow extends StatelessWidget {
+  final String label;
+  final String value;
+  const _MetricRow({required this.label, required this.value});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(child: Text(label, style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: AppColors.inkSoft))),
+        Text(value, style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w700)),
       ],
     );
   }

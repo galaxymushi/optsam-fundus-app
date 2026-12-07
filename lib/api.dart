@@ -8,10 +8,17 @@ import 'models.dart';
 class OptsamApi {
   // Same intelligence/backend used by https://optsam-fundus.vercel.app
   static const String baseUrl = 'https://retinaai-pro-api.onrender.com';
+  static const String _apiKey = 'optsam-sec-2026-ea-clinical-ai-7f9a1b8c3d4e';
+
+  static Map<String, String> get _headers => {
+        'X-Optsam-Key': _apiKey,
+      };
 
   static Future<bool> checkHealth() async {
     try {
-      final res = await http.get(Uri.parse('$baseUrl/api/health')).timeout(const Duration(seconds: 15));
+      final res = await http
+          .get(Uri.parse('$baseUrl/api/health'), headers: _headers)
+          .timeout(const Duration(seconds: 15));
       if (res.statusCode != 200) return false;
       final data = jsonDecode(res.body);
       if (data is Map && data['model_loaded'] == true) return true;
@@ -22,9 +29,22 @@ class OptsamApi {
     }
   }
 
+  static Future<Map<String, dynamic>?> getModelInfo() async {
+    try {
+      final res = await http
+          .get(Uri.parse('$baseUrl/api/model-info'), headers: _headers)
+          .timeout(const Duration(seconds: 15));
+      if (res.statusCode != 200) return null;
+      return jsonDecode(res.body) as Map<String, dynamic>;
+    } catch (_) {
+      return null;
+    }
+  }
+
   static Future<AnalyzeResult> analyzeImage(File file) async {
     final uri = Uri.parse('$baseUrl/api/analyze');
     final request = http.MultipartRequest('POST', uri);
+    request.headers.addAll(_headers);
     request.files.add(await http.MultipartFile.fromPath('file', file.path));
 
     final streamed = await request.send().timeout(const Duration(seconds: 90));

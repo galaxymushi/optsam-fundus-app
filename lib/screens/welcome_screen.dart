@@ -6,7 +6,7 @@ class WelcomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF146A72),
+      backgroundColor: const Color(0xFF0B6B4A),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(24),
@@ -28,7 +28,7 @@ class WelcomeScreen extends StatelessWidget {
                   onPressed: () => Navigator.pushReplacementNamed(context, '/home'),
                   style: FilledButton.styleFrom(
                     backgroundColor: Colors.white,
-                    foregroundColor: const Color(0xFF0D525A),
+                    foregroundColor: const Color(0xFF0B6B4A),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                   ),
                   child: const Text('Anza', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),

@@ -182,6 +182,12 @@ class _ScreeningScreenState extends State<ScreeningScreen> {
                       ],
                     ),
                   ),
+                  const SizedBox(height: 14),
+                  Text('Ukaguzi wa ubora', style: Theme.of(context).textTheme.labelLarge?.copyWith(color: AppColors.inkSoft)),
+                  const SizedBox(height: 8),
+                  const _QualityRow(title: 'Picha imechaguliwa', detail: 'Picha iko tayari kutumwa kwa uchambuzi.'),
+                  const SizedBox(height: 8),
+                  const _QualityRow(title: 'Muundo unaungwa mkono', detail: 'JPG/PNG kutoka kamera au galeria.'),
                 ],
                 if (_error != null) ...[
                   const SizedBox(height: 12),
@@ -232,6 +238,33 @@ class _StatusPill extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(color: color.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(999)),
       child: Text(label, style: TextStyle(color: color, fontSize: 11, fontWeight: FontWeight.w700)),
+    );
+  }
+}
+
+class _QualityRow extends StatelessWidget {
+  final String title;
+  final String detail;
+  const _QualityRow({required this.title, required this.detail});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Icon(Icons.check_circle_outline, size: 20, color: AppColors.success),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(title, style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w700)),
+              const SizedBox(height: 2),
+              Text(detail, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppColors.inkSoft)),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }
